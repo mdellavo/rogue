@@ -28,7 +28,7 @@ class ObjectRegistry:
 OBJECTS = ObjectRegistry(OBJECTS_PATH)
 
 
-class BodyPart(enum.Enum):
+class BodyPart(int, enum.Enum):
     HAND = 1
     FEET = 2
     HEAD = 3
@@ -39,7 +39,7 @@ class BodyPart(enum.Enum):
     RIGHT_HAND = 7
 
 
-class ObjectTypes(enum.Enum):
+class ObjectTypes(int, enum.Enum):
     UNSPECIFIED = 0
     EQUIPMENT = 1
     ITEM = 2

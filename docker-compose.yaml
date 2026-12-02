@@ -1,9 +1,12 @@
-version: "3"
 services:
   rogue:
     container_name: rogue
     build:
       context: .
       dockerfile: Dockerfile
+    volumes:
+      - type: bind
+        source: .
+        target: /site
     ports:
       - 6543:6543

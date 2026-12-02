@@ -17,12 +17,13 @@ from .actions import MoveAction, UseItemAction, PickupItemAction, EquipAction, M
 from .actor import Player, Actor
 from .util import project_enum
 from .tiles import ASSET_PATH, MUSIC, AssetTypes
+from .objects import Object
 
 log = logging.getLogger(__name__)
 
 app = FastAPI()
 
-QUEUE_SIZE = 100
+QUEUE_SIZE = 1000
 HEARTBEAT = 5
 RECV_TIMEOUT = 10
 UPDATE_TIMEOUT = .1
@@ -153,7 +154,11 @@ class WebSocketPlayer(Player):
         msg["_event"] = event_name
         self.send_message(**msg)
 
-    def notify(self):
+    def notify(self, obj: Object):
+        self.send_event("obj", obj=dataclasses.asdict(obj=obj))
+        self.queue_frame(self.world)
+
+    def update(self):
         self.queue_frame(self.world)
 
     def healed(self, actor, damage):
@@ -198,10 +203,11 @@ class WebSocketPlayer(Player):
         area = world.get_area(self)
         if not area:
             return
-        frame = self.get_frame(area)
-        self.send_event("frame",
+        tiles, objects = self.get_frame(area)
+        self.send_event("tiles",
                         id=area.id,
-                        frame=frame,
+                        frame=tiles,
+                        objs=[dataclasses.asdict(obj) for obj in objects],
                         x=self.x,
                         y=self.y,
                         width=area.map_width,
@@ -215,25 +221,23 @@ class WebSocketPlayer(Player):
         for obj in area.objects:
             object_map[(obj.x, obj.y)].append(obj)
 
-        def keyfn(o):
-            return isinstance(o, Actor)
-
         fov = area.fov(self)
-        rv = []
+        visible_tiles = []
+        visible_objects = []
         for row in tiles:
             rv_row = []
             for cell in row:
                 pos, tile = cell
                 in_fov = pos in fov
-                tile_index = self.tilemap.get_index(tile.key) if in_fov else -1
+                tile_index = self.tilemap.get_index(tile.key) if in_fov and tile else -1
+                rv_row.append([in_fov, tile_index])
 
-                objs = object_map.get(pos)
-                objs = sorted(objs, key=keyfn, reverse=True) if objs else None
-                obj_indexes = [self.tilemap.get_index(obj.key) for obj in objs] if objs else [-1]
-                rv_row.append([in_fov, tile_index] + obj_indexes)
-            rv.append(rv_row)
-        rv[int(height / 2)][int(width / 2)][-1] = self.tilemap.get_index(self.key)
-        return rv
+                objs = object_map.get(pos, []) if in_fov else []
+                visible_objects.extend(objs)
+
+            visible_tiles.append(rv_row)
+
+        return visible_tiles, visible_objects
 
 
 @app.get("/")

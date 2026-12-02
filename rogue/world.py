@@ -12,6 +12,7 @@ from .actor import Player, Actor
 from .tiles import Tile
 from .actions import ActionError
 from .annotations import NodeType
+from .objects import Object
 from . import util
 
 TIMEOUT = .1
@@ -138,10 +139,10 @@ class Area(object):
         ])
         return objects
 
-    def broadcast(self, actor):
+    def broadcast(self, actor: Object):
         for obj in self.immediate_area_objects(actor, radius=10):
-            if isinstance(obj, Actor):
-                obj.notify()
+            if obj != actor and isinstance(obj, Actor):
+                obj.notify(actor)
 
     def fov(self, actor):
         visible = [(actor.x, actor.y)]
@@ -230,7 +231,8 @@ class World(object):
 
     def remove_actor(self, actor: Actor):
         area = self.get_area(actor)
-        area.remove_object(actor)
+        if area:
+            area.remove_object(actor)
         self.actor_area.pop(id(actor))
 
     def get_area(self, actor: Actor):

@@ -9,3 +9,4 @@ GRTAGS
 .cache
 .ipython
 .log
+.DS_Store

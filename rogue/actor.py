@@ -9,7 +9,6 @@ from .tiles import Door
 from .annotations import NodeType
 
 
-@dataclasses.dataclass
 class ActorState(enum.Enum):
     ALIVE = 1
     UNCONSCIOUS = 2
@@ -107,7 +106,10 @@ class Actor(Object):
     def set_waypoint(self, waypoint: NodeType):
         self.waypoint = waypoint
 
-    def notify(self):
+    def update(self):
+        pass
+
+    def notify(self, obj):
         pass
 
     @property
