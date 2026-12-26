@@ -8,5 +8,8 @@ GTAGS
 GRTAGS
 .cache
 .ipython
-.log
+*.log
 .DS_Store
+__pycache__/
+.venv
+.env

@@ -162,7 +162,7 @@ class WebSocketPlayer(Player):
         self.queue_frame(self.world)
 
     def healed(self, actor, damage):
-        self.notice("you feal better, +{} health".format(damage))
+        self.notice("you feel better, +{} health".format(damage))
         self.send_stats()
 
     def hurt(self, actor, damage):
@@ -353,7 +353,7 @@ async def session(websocket: WebSocket):
 @app.get(r"/asset/{asset_type}/{asset_key}")
 async def get_asset(asset_type, asset_key):
 
-    if AssetTypes(asset_type) not in AssetTypes:
+    if asset_type not in {t.value for t in AssetTypes}:
         return Response(status_code=status.HTTP_404_NOT_FOUND)
 
     if asset_type == "music" and asset_key not in MUSIC:
@@ -401,7 +401,7 @@ def _render_map(area, tileset, scale=.25):
 
     width, height = image.size
     resized = (width * scale, height * scale)
-    image.thumbnail(resized, Image.ANTIALIAS)
+    image.thumbnail(resized, Image.LANCZOS)
     return image
 
 
