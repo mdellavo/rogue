@@ -58,7 +58,7 @@ The production frontend uses the API at `https://rogue-api.quuux.org` (`web/.env
 
 ## Changelog
 
-[CHANGELOG.md](CHANGELOG.md) is generated from the git history by `scripts/changelog.sh` and regenerated automatically on every push to `master`. Don't edit it by hand.
+[CHANGELOG.md](CHANGELOG.md) lists notable changes by date and is maintained by hand.
 
 ## Todo
 
