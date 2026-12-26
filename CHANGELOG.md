@@ -7,6 +7,7 @@ Notable changes by date. Add an entry under the date when you make a notable cha
 - Rewrote the README and added AGENTS.md, this changelog and a GitHub Pages landing page in `docs/`
 - Fixed the admin map render crashing on current Pillow and unknown asset types returning a server error instead of 404
 - Fixed the Dockerfile's unbuffered-output setting and broadened `.gitignore`
+- Licensed the project under the GNU General Public License v3.0 or later
 
 ## 2026-12-02
 

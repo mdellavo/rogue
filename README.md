@@ -73,7 +73,7 @@ Marc DellaVolpe (marc.dellavolpe@gmail.com)
 
 ## License
 
-No license has been chosen yet.
+Licensed under the GNU General Public License v3.0 or later. See [LICENSE](LICENSE).
 
 ## Credits
 
