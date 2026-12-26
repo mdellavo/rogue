@@ -1,5 +1,5 @@
 import {sprintf} from 'sprintf-js';
-import msgpack from 'msgpack-lite';
+import { decode as msgpackDecode, encode as msgpackEncode } from '@msgpack/msgpack';
 
 const PING_DELAY = 10;
 const LOG_LIMIT = 10;
@@ -150,7 +150,7 @@ export class Map {
                                    return distanceA - distanceB;
                                  })
                                  .map(o => o.id);
-w  }
+  }
 
   getRawData(): number[][][] {
     return this.data;
@@ -260,11 +260,11 @@ export interface PlayerStatsMessage extends ServerMessage {
 
 
 function decode(data: any) {
-  return msgpack.decode(new Uint8Array(data));
+  return msgpackDecode(new Uint8Array(data)) as any;
 }
 
 function encode(obj: any) {
-  return msgpack.encode(obj);
+  return msgpackEncode(obj);
 }
 
 

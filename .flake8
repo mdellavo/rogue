@@ -1,2 +1,3 @@
 [flake8]
-ignore = E501
+extend-ignore = E501, E741, E743
+exclude = .git, venv, .venv, web/node_modules

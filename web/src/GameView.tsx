@@ -63,7 +63,7 @@ export const GameView = (props: CanvasProps) => {
   const minimap = useRef<HTMLCanvasElement>(null);
 
   const pressed = useRef<PressedMap>({});
-  const clicked = useRef<Position>();
+  const clicked = useRef<Position | undefined>(undefined);
 
   const [showHelp, setShowHelp] = useState(true);
   const [showInventory, setShowInventory] = useState(false);

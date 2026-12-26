@@ -8,6 +8,10 @@ Notable changes by date. Add an entry under the date when you make a notable cha
 - Fixed the admin map render crashing on current Pillow and unknown asset types returning a server error instead of 404
 - Fixed the Dockerfile's unbuffered-output setting and broadened `.gitignore`
 - Licensed the project under the GNU General Public License v3.0 or later
+- Moved the frontend from Create React App to Vite with React 19 and a single npm lockfile, clearing all npm audit advisories
+- Fixed frontend type errors, including a stray character in the data store and the explored map not being drawn
+- Pinned Python dependencies and removed unused packages
+- Added CI (flake8, backend smoke test, frontend build) and weekly Dependabot updates, and updated GitHub Actions to current versions
 
 ## 2026-12-02
 

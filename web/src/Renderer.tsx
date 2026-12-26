@@ -33,7 +33,7 @@ export class MapRenderer {
       const row_idx = tile_min_y + y;
       if (row_idx < 0)
         continue;
-      const row = map[row_idx];
+      const row = map.getRawData()[row_idx];
       if (!row)
         continue;
 
