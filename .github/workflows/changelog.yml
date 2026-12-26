@@ -1,0 +1,31 @@
+name: Changelog
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: changelog
+  cancel-in-progress: false
+
+jobs:
+  changelog:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Regenerate CHANGELOG.md
+        run: scripts/changelog.sh > CHANGELOG.md
+      - name: Commit if changed
+        run: |
+          git diff --quiet -- CHANGELOG.md && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update CHANGELOG.md [skip ci]" -- CHANGELOG.md
+          git push

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rogue – a multiplayer roguelike in the browser</title>
+<meta name="description" content="A multiplayer roguelike with an asyncio Python backend and a React canvas frontend.">
+<style>
+  :root {
+    --bg: #faf8f4;
+    --surface: #ffffff;
+    --text: #22201c;
+    --muted: #6a645a;
+    --accent: #8a3b12;
+    --border: #e6e0d6;
+    --code: #f1ece3;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+  main { max-width: 52rem; margin: 0 auto; padding: clamp(2rem, 6vw, 4rem) 1.25rem; }
+  header { margin-bottom: 2.5rem; }
+  h1 { font-size: clamp(2.4rem, 7vw, 3.6rem); margin: 0; letter-spacing: -0.02em; }
+  h1 span { color: var(--accent); }
+  .pitch { font-size: 1.2rem; color: var(--muted); margin: 0.5rem 0 1.5rem; }
+  h2 { font-size: 1.3rem; margin: 2.5rem 0 0.75rem; }
+  a { color: var(--accent); }
+  .button {
+    display: inline-block; padding: 0.6rem 1.1rem; border-radius: 0.5rem;
+    background: var(--accent); color: #fff; text-decoration: none; font-weight: 600;
+  }
+  .button:hover, .button:focus-visible { background: #6f2e0d; }
+  .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); padding: 0; list-style: none; }
+  .grid li { background: var(--surface); border: 1px solid var(--border); border-radius: 0.75rem; padding: 1rem 1.1rem; }
+  .grid strong { display: block; margin-bottom: 0.25rem; }
+  pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+  pre { background: var(--code); border-radius: 0.5rem; padding: 1rem; overflow-x: auto; }
+  kbd {
+    font-family: ui-monospace, Menlo, monospace; font-size: 0.85em;
+    border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 0.3rem;
+    padding: 0.05rem 0.4rem; background: var(--surface);
+  }
+  table { border-collapse: collapse; width: 100%; }
+  td { padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  td:first-child { white-space: nowrap; width: 1%; }
+  footer { margin-top: 3rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); padding-top: 1rem; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1><span>@</span> Rogue</h1>
+    <p class="pitch">A multiplayer roguelike played in the browser, with the whole world simulated on the server.</p>
+    <a class="button" href="https://github.com/mdellavo/rogue">View on GitHub</a>
+  </header>
+
+  <section>
+    <h2>What it does</h2>
+    <p>
+      A Python (FastAPI + asyncio) server generates a world at startup and ticks it in real time.
+      Every player connects over a WebSocket, sends actions, and receives msgpack frames of what is
+      in their field of view. A React/TypeScript client draws those frames on a canvas with
+      Dungeon Crawl Stone Soup tiles and plays background music served by the backend.
+    </p>
+  </section>
+
+  <section>
+    <h2>Features</h2>
+    <ul class="grid">
+      <li><strong>Shared world</strong>All connected players move through the same server-side world.</li>
+      <li><strong>Procedural maps</strong>A generated overworld with doors leading to cave, dungeon and maze areas.</li>
+      <li><strong>Monsters and loot</strong>Roaming orcs that return as skeletons when slain; coins, health potions, swords, shields, chests and traps.</li>
+      <li><strong>Click to move</strong>Pick a tile and the server path-finds there, attacking, opening or reading what it reaches.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>How to play</h2>
+    <table>
+      <tr><td><kbd>w</kbd> <kbd>a</kbd> <kbd>s</kbd> <kbd>d</kbd></td><td>Move</td></tr>
+      <tr><td><kbd>.</kbd></td><td>Enter a door</td></tr>
+      <tr><td><kbd>p</kbd></td><td>Pick up items</td></tr>
+      <tr><td><kbd>f</kbd></td><td>Attack</td></tr>
+      <tr><td><kbd>i</kbd> / <kbd>h</kbd></td><td>Inventory / help</td></tr>
+      <tr><td><kbd>+</kbd> <kbd>-</kbd></td><td>Zoom (or Ctrl + scroll)</td></tr>
+      <tr><td>Click / tap</td><td>Walk to a tile and interact with it</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Quick start</h2>
+    <p>Run the backend on port 6543 (Python 3.12):</p>
+<pre><code>git clone https://github.com/mdellavo/rogue.git
+cd rogue
+python -m venv venv
+./venv/bin/pip install -r requirements.txt
+./venv/bin/uvicorn --port 6543 --factory rogue:main.create_app</code></pre>
+    <p>Or <code>docker compose up --build</code>. Then start the client, which connects to <code>http://localhost:6543</code>:</p>
+<pre><code>cd web
+yarn install
+yarn start</code></pre>
+  </section>
+
+  <footer>
+    Rogue by Marc DellaVolpe · Art from Dungeon Crawl Stone Soup · Music from
+    <a href="https://www.purple-planet.com/">Purple Planet</a> ·
+    <a href="https://github.com/mdellavo/rogue">Source on GitHub</a>
+  </footer>
+</main>
+</body>
+</html>
