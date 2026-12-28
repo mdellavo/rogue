@@ -14,7 +14,7 @@ from PIL import Image
 
 from .world import DAY, AreaRegistry
 from .actions import MoveAction, UseItemAction, PickupItemAction, EquipAction, MeleeAttackAction, EnterAction
-from .actor import Player, Actor
+from .actor import Player
 from .util import project_enum
 from .tiles import ASSET_PATH, MUSIC, AssetTypes
 from .objects import Object

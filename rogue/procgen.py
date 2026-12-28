@@ -1,5 +1,4 @@
 import random
-import noise
 import collections
 import logging
 from enum import Enum
@@ -455,5 +454,3 @@ def generate_world(size):
     log.info("world done!")
 
     return world
-
-

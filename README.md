@@ -14,7 +14,7 @@ A multiplayer roguelike with an asyncio Python backend (FastAPI + WebSockets) an
 
 - `rogue/` – backend (`main.py` app factory, `server.py` HTTP/WebSocket routes, `world.py`, `procgen.py`, `actions.py`, …)
 - `data/` – tileset, object definitions, tile graphics and music
-- `web/` – React (Create React App) frontend
+- `web/` – React + TypeScript frontend built with Vite
 - `tools/` – one-off helper scripts
 - `fabfile.py` – build the frontend and upload it to S3
 
@@ -34,12 +34,12 @@ Or with Docker:
 docker compose up --build
 ```
 
-Frontend (talks to `http://localhost:6543`, set in `web/.env.development`):
+Frontend (Node 26; talks to the API in `VITE_API`, `http://localhost:6543` in `web/.env.development`):
 
 ```bash
 cd web
-yarn install
-yarn start
+npm install
+npm run dev   # http://localhost:3000
 ```
 
 `/admin` on the backend lists the generated areas and renders their maps.
@@ -51,10 +51,10 @@ yarn start
 ## Deploy
 
 ```bash
-./venv/bin/fab build-web deploy-web   # yarn build, then upload web/build to the rogue.quuux.org S3 bucket
+./venv/bin/fab build-web deploy-web   # npm run build, then upload web/build to the rogue.quuux.org S3 bucket
 ```
 
-The production frontend uses the API at `https://rogue-api.quuux.org` (`web/.env.production`).
+The production build uses the API at `https://rogue-api.quuux.org` (`VITE_API` in `web/.env.production`).
 
 ## Changelog
 

@@ -1,11 +1,6 @@
-import io
 import os
-import collections
-import hashlib
 import dataclasses
 import yaml
-
-from PIL import Image
 
 from .util import StrEnum
 

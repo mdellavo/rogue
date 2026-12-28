@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import {
   FormEvent,
   Component,
@@ -19,7 +20,7 @@ import {
 
 import './Game.css';
 
-const API_URL = process.env.REACT_APP_API;
+const API_URL = import.meta.env.VITE_API;
 
 const ErrorView = () => {
   return (

@@ -2,7 +2,7 @@ import abc
 import random
 
 from .tiles import Door
-from .objects import Item, Equipment, BodyPart, Weapon, Shield, Bones, Sign, Box
+from .objects import Item, Equipment, BodyPart, Weapon, Shield, Bones
 from .util import project_enum
 
 
